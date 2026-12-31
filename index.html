@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پەیوەندی کردن</title>
+
+    <!-- Google Font for Clean Kurdish Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- TikTok Pixel Code Start -->
+    <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+    var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+      ttq.load('DC7D4QBC77U703IH111G');
+      ttq.page();
+    }(window, document, 'ttq');
+    </script>
+    <!-- TikTok Pixel Code End -->
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+            background-color: #07090f;
+        }
+
+        body {
+            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            color: #f8fafc;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 16px 18px;
+            position: relative;
+            background:
+                radial-gradient(circle at 50% -5%, rgba(56, 189, 248, 0.16), transparent 55%),
+                radial-gradient(circle at 85% 85%, rgba(34, 197, 94, 0.12), transparent 50%),
+                radial-gradient(circle at 15% 75%, rgba(245, 158, 11, 0.09), transparent 45%),
+                #07090f;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 85%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stage {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            margin: auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: stageEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes stageEnter {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-card {
+            background: linear-gradient(165deg, rgba(20, 27, 45, 0.9), rgba(12, 16, 28, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 24px 50px -12px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 26px;
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), transparent);
+        }
+
+        .main-title {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .sub-prompt {
+            margin-top: 8px;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-radius: 22px;
+            text-decoration: none;
+            color: #ffffff;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .contact-btn:hover { transform: translateY(-2px); }
+        .contact-btn:active { transform: scale(0.98); }
+
+        .contact-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+            transform: skewX(-24deg);
+            animation: sweepLight 4.5s infinite ease-in-out;
+        }
+
+        @keyframes sweepLight {
+            0% { left: -120%; }
+            24%, 100% { left: 160%; }
+        }
+
+        .btn-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .animated-logo-box {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .animated-logo-box svg {
+            width: 26px;
+            height: 26px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .animated-logo-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            opacity: 0.55;
+            animation: ringPulse 2.2s infinite ease-out;
+            z-index: 1;
+        }
+
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.55; }
+            100% { transform: scale(1.26); opacity: 0; }
+        }
+
+        .btn-text-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: right;
+        }
+
+        .btn-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .btn-meta {
+            font-size: 0.84rem;
+            opacity: 0.86;
+            margin-top: 3px;
+            font-weight: 500;
+        }
+
+        .phone-num-ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+            letter-spacing: 0.5px;
+        }
+
+        .chevron-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+
+        .chevron-badge svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .call-btn {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(15, 23, 42, 0.94));
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 16px 34px -12px rgba(14, 165, 233, 0.35);
+        }
+
+        .call-btn .animated-logo-box {
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            color: #38bdf8;
+        }
+
+        .call-btn .animated-logo-box::before {
+            border: 1.5px solid rgba(56, 189, 248, 0.65);
+        }
+
+        .call-btn .animated-logo-box svg {
+            fill: #38bdf8;
+            animation: phoneRing 2.2s infinite ease-in-out;
+        }
+
+        @keyframes phoneRing {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            8% { transform: rotate(-14deg) scale(1.06); }
+            16% { transform: rotate(14deg) scale(1.06); }
+            24% { transform: rotate(-10deg) scale(1.04); }
+            32% { transform: rotate(10deg) scale(1.04); }
+            40% { transform: rotate(0deg) scale(1); }
+        }
+
+        .wa-btn {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.32), rgba(15, 23, 42, 0.94));
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            box-shadow: 0 16px 34px -12px rgba(34, 197, 94, 0.32);
+        }
+
+        .wa-btn .animated-logo-box {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(134, 239, 172, 0.45);
+            color: #4ade80;
+        }
+
+        .wa-btn .animated-logo-box::before {
+            border: 1.5px solid rgba(74, 222, 128, 0.65);
+            animation-delay: 0.6s;
+        }
+
+        .wa-btn .animated-logo-box svg {
+            fill: #4ade80;
+            animation: waBounce 2.2s infinite ease-in-out;
+        }
+
+        @keyframes waBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-4px) scale(1.07); }
+            65% { transform: translateY(1px) scale(0.98); }
+        }
+
+        .sponsor-note {
+            position: relative;
+            z-index: 1;
+            margin-top: 22px;
+            font-size: 0.66rem;
+            color: rgba(148, 163, 184, 0.45);
+            text-align: center;
+            user-select: none;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 20px 12px 16px; }
+            .header-card { padding: 20px 16px; border-radius: 22px; }
+            .main-title { font-size: 1.45rem; }
+            .contact-btn { padding: 15px 15px; border-radius: 20px; }
+            .animated-logo-box { width: 48px; height: 48px; border-radius: 14px; }
+            .btn-title { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+    <main class="stage">
+        <header class="header-card">
+            <h1 class="main-title">پەیوەندی کردن</h1>
+            <p class="sub-prompt">یەکێک لە ڕێگاکانی پەیوەندی کردن هەڵبژێرە</p>
+        </header>
+
+        <div class="actions-stack">
+            <!-- Phone Call Button -->
+            <a href="tel:+9647514104053" class="contact-btn call-btn" onclick="if(window.ttq){ttq.track('ClickButton',{contents:[{content_id:'kurdagency_call_07514104053',content_type:'product',content_name:'Kurd Agency Phone Call'}],value:1,currency:'USD'});}">
+                <div class="btn-right">
+                    <div class="animated-logo-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                    </div>
+                    <div class="btn-text-group">
+                        <span class="btn-title">پەیوەندی تەلەفونی</span>
+                        <span class="btn-meta phone-num-ltr">0751 410 4053</span>
+                    </div>
+                </div>
+                <div class="chevron-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- WhatsApp Button -->
+            <a href="https://wa.me/9647514104053" class="contact-btn wa-btn" target="_blank" rel="noopener" onclick="if(window.ttq){ttq.track('Contact',{contents:[{content_id:'kurdagency_whatsapp_07514104053',content_type:'product',content_name:'Kurd Agency WhatsApp'}],value:1,currency:'USD'});}">
+                <div class="btn-right">
+                    <div class="animated-logo-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.81 9.81 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23m4.75 11.5c-.26-.13-1.53-.76-1.77-.85-.23-.09-.4-.13-.57.13-.17.27-.66.85-.81 1.02-.15.17-.3.19-.56.06-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.53-1.45-1.79-.15-.26-.02-.4.11-.53.12-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.2-.5-.41-.43-.57-.44h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.21.88 2.39 1 2.56.12.17 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.47-.07 1.53-.63 1.74-1.23.21-.6.21-1.12.15-1.23-.06-.11-.22-.17-.48-.3Z"/>
+                        </svg>
+                    </div>
+                    <div class="btn-text-group">
+                        <span class="btn-title">وەتسئەپ</span>
+                        <span class="btn-meta phone-num-ltr">0751 410 4053</span>
+                    </div>
+                </div>
+                <div class="chevron-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer class="sponsor-note">سپۆنسەر کراوە لە لایەن کورد ئەجێنسی</footer>
+</body>
+</html>
